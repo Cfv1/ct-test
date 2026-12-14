@@ -9,7 +9,7 @@ import type {
   CoinSide,
   GameConfig,
   LedgerEntry,
-  MoneyError,
+  ErrorCode,
   Result,
 } from "@/shared/types";
 
@@ -50,7 +50,7 @@ function findBetError(
   balanceCents: Cents,
   { choice, stakeCents, configVersion }: BetRequest,
   config: GameConfig,
-): MoneyError | null {
+): ErrorCode | null {
   if (configVersion !== config.version) return MONEY_ERROR.configChanged;
   if (!config.sides.includes(choice)) return MONEY_ERROR.invalidChoice;
 

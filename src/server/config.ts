@@ -6,6 +6,14 @@ export const walletLimits: AmountLimits = {
   maxCents: 100_000,
 };
 
+export const sessionLifetimeSeconds = 24 * 60 * 60;
+
+export const failingDepositCents = 1_300;
+
+export const historyPageSize = 10;
+
+export const responseDelayMs = 400;
+
 export const gameConfig: GameConfig = {
   version: 1,
   rtpBasisPoints: 9_900,

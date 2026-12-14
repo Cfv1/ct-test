@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { multiplierHundredths, payoutCents } from "@/shared/payout";
 import { settleBet, type BetRequest } from "./bets";
 import { gameConfig } from "./config";
+import { COIN_SIDE, MONEY_ERROR, TRANSACTION_TYPE } from "@/shared/constants";
 
 const request: BetRequest = {
-  choice: "heads",
+  choice: COIN_SIDE.heads,
   stakeCents: 505,
   configVersion: gameConfig.version,
 };
@@ -29,10 +30,10 @@ describe("settleBet", () => {
       ok: true,
       value: {
         balanceCents: 1494,
-        bet: { outcome: "heads", payoutCents: 999 },
+        bet: { outcome: COIN_SIDE.heads, payoutCents: 999 },
         entries: [
-          { type: "bet", amountCents: -505, balanceAfterCents: 495 },
-          { type: "win", amountCents: 999, balanceAfterCents: 1494 },
+          { type: TRANSACTION_TYPE.bet, amountCents: -505, balanceAfterCents: 495 },
+          { type: TRANSACTION_TYPE.win, amountCents: 999, balanceAfterCents: 1494 },
         ],
       },
     });
@@ -45,8 +46,8 @@ describe("settleBet", () => {
       ok: true,
       value: {
         balanceCents: 495,
-        bet: { outcome: "tails", payoutCents: 0 },
-        entries: [{ type: "bet" }],
+        bet: { outcome: COIN_SIDE.tails, payoutCents: 0 },
+        entries: [{ type: TRANSACTION_TYPE.bet }],
       },
     });
   });
@@ -56,11 +57,11 @@ describe("settleBet", () => {
   });
 
   it.each([
-    [504, request, "insufficient_funds"],
-    [1000, { ...request, stakeCents: 99 }, "below_minimum"],
-    [100_000, { ...request, stakeCents: 10_001 }, "above_maximum"],
-    [1000, { ...request, configVersion: 0 }, "config_changed"],
-    [1000, { ...request, choice: "edge" as never }, "invalid_choice"],
+    [504, request, MONEY_ERROR.insufficientFunds],
+    [1000, { ...request, stakeCents: 99 }, MONEY_ERROR.belowMinimum],
+    [100_000, { ...request, stakeCents: 10_001 }, MONEY_ERROR.aboveMaximum],
+    [1000, { ...request, configVersion: 0 }, MONEY_ERROR.configChanged],
+    [1000, { ...request, choice: "edge" as never }, MONEY_ERROR.invalidChoice],
   ])("rejects with balance %i: %o", (balance, bet, error) => {
     expect(settleBet(balance, bet, gameConfig)).toEqual({ ok: false, error });
   });

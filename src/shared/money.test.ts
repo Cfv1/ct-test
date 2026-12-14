@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { checkAmount, formatAmount, parseAmount } from "./money";
+import { MONEY_ERROR } from "@/shared/constants";
 
 describe("parseAmount", () => {
   it.each([
@@ -15,7 +16,7 @@ describe("parseAmount", () => {
   it.each(["", "abc", "-5", "5.001", "1e3", "1,000.00", "9".repeat(20)])(
     "rejects %s",
     (input) => {
-      expect(parseAmount(input)).toEqual({ ok: false, error: "invalid_amount" });
+      expect(parseAmount(input)).toEqual({ ok: false, error: MONEY_ERROR.invalidAmount });
     },
   );
 });
@@ -28,9 +29,9 @@ describe("checkAmount", () => {
   });
 
   it.each([
-    [499, "below_minimum"],
-    [100_001, "above_maximum"],
-    [500.5, "invalid_amount"],
+    [499, MONEY_ERROR.belowMinimum],
+    [100_001, MONEY_ERROR.aboveMaximum],
+    [500.5, MONEY_ERROR.invalidAmount],
   ])("rejects %d", (cents, error) => {
     expect(checkAmount(cents, limits)).toEqual({ ok: false, error });
   });

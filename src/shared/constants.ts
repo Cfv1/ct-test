@@ -22,3 +22,13 @@ export const MONEY_ERROR = {
   invalidChoice: "invalid_choice",
   configChanged: "config_changed",
 } as const;
+
+export const API_ERROR = {
+  invalidRequest: "invalid_request",
+  unauthorized: "unauthorized",
+  invalidCredentials: "invalid_credentials",
+  paymentFailed: "payment_failed",
+  duplicateKey: "duplicate_key",
+} as const;
+
+export const SESSION_COOKIE = "session";

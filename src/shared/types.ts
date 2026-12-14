@@ -1,4 +1,5 @@
 import type {
+  API_ERROR,
   COIN_SIDE,
   MONEY_ERROR,
   TRANSACTION_STATUS,
@@ -38,7 +39,7 @@ export type Transaction = LedgerEntry & {
   playerId: string;
   createdAt: string;
   status: TransactionStatus;
-  betId?: string;
+  bet?: Bet;
 };
 
 export type Bet = {
@@ -51,6 +52,8 @@ export type Bet = {
 
 export type MoneyError = ValueOf<typeof MONEY_ERROR>;
 
+export type ErrorCode = MoneyError | ValueOf<typeof API_ERROR>;
+
 export type Result<T> =
   | { ok: true; value: T }
-  | { ok: false; error: MoneyError };
+  | { ok: false; error: ErrorCode };
