@@ -1,6 +1,9 @@
 @AGENTS.md
 
 # Project rules
+- Write simple, readable code: clear names, small functions that read step by step. Nothing built "for later".
+- Prefer less code that is easy to explain.
+- No repeated string literals: use `as const` objects from `src/shared/constants.ts` in application code.
 - No code comments. Exception: something truly critical that code cannot express. Prefer clear names and small functions instead.
 - Next.js 16 App Router, TypeScript strict, Tailwind CSS v4.
 - Design tokens live in `@theme` in `src/app/globals.css`. No arbitrary values like `bg-[#8a2be2]`.

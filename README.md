@@ -7,7 +7,10 @@ Next.js 16 (App Router) + TypeScript. Work in progress.
 npm install
 npm run build && npm start   # or: npm run dev
 ```
-Tests: not added yet.
+Tests:
+```bash
+npm test
+```
 
 ## Testing instructions
 TODO
