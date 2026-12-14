@@ -1,0 +1,33 @@
+@AGENTS.md
+
+# Project rules
+- No code comments. Exception: something truly critical that code cannot express. Prefer clear names and small functions instead.
+- Next.js 16 App Router, TypeScript strict, Tailwind CSS v4.
+- Design tokens live in `@theme` in `src/app/globals.css`. No arbitrary values like `bg-[#8a2be2]`.
+- Repeated styles go into components in `src/components/`.
+- Money is stored and calculated in integer cents only.
+- Balance and game outcome are decided on the server only.
+- Client components never import from `src/server/`.
+- No new libraries without my approval.
+- Never delete files without my approval.
+- Show a short plan before writing code.
+
+# Decisions
+- Game: Coin Flip. RTP 99% (9900 bp), multiplier 1.98x (198).
+- payoutCents = Math.floor(stakeCents * 198 / 100)
+- API: Route Handlers. Client data: TanStack Query. Tests: Vitest.
+- Store: in memory plus a JSON file. Game config is not cached.
+- Do not upgrade Next.js or other dependencies without my approval.
+
+# Context (local, not committed)
+- `docs/SPEC.md`: task requirements. It wins over any other document.
+- `docs/PLAN.md`: stages and progress.
+- `docs/ARCHITECTURE.md`: structure, data model, API, money rules.
+
+# Workflow
+1. Read the relevant parts of the files above.
+2. Show a short plan and ask about anything unclear.
+3. Write code and tests, keep changes small.
+4. Run `npm run build`, `npm run lint` and tests (once added).
+5. Tick the box in `docs/PLAN.md` and explain the changes to me in Russian.
+6. After finishing a stage, suggest a commit message (Conventional Commits). Do not commit yourself.

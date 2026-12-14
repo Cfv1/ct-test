@@ -46,3 +46,9 @@ next-env.d.ts
 .eslintcache
 .turbo
 .swc
+
+# mock backend store
+/data/
+
+# local notes for the AI agent
+/docs/
