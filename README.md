@@ -38,6 +38,7 @@ TODO
 TODO
 
 ## Assumptions
+- Fonts: the app uses system fonts instead of the Figma typefaces (Arial Black for headings where available), so headings can look different between operating systems.
 - A session expires 24 hours after login.
 - Stake limits are 1.00 to 100.00 (not set by the task).
 - A failed deposit does not move the balance, so it is not listed in history.

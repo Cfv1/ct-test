@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { SESSION_COOKIE } from "@/shared/constants";
+import { ROUTE, SESSION_COOKIE } from "@/shared/constants";
 import { findPlayerByToken } from "./auth";
 import { getStore } from "./store";
 
@@ -15,7 +15,7 @@ export async function getSessionPlayer() {
 
 export async function requirePlayer() {
   const player = await getSessionPlayer();
-  if (!player) redirect("/login");
+  if (!player) redirect(ROUTE.login);
 
   return player;
 }

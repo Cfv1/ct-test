@@ -1,7 +1,23 @@
+import { Banner } from "@/components/Banner";
+import { CashierForm } from "@/components/CashierForm";
+import { getCashierSettings, getPlayerBalance } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
+import { TRANSACTION_TYPE } from "@/shared/constants";
 
 export default async function DepositPage() {
-  await requirePlayer();
+  const player = await requirePlayer();
+  const balanceCents = await getPlayerBalance(player.id);
+  const { limits, quickDepositCents } = await getCashierSettings();
 
-  return <h1>Deposit</h1>;
+  return (
+    <>
+      <Banner title="Deposit" description="Deposit securely with your bank" />
+      <CashierForm
+        type={TRANSACTION_TYPE.deposit}
+        balanceCents={balanceCents}
+        limits={limits}
+        quickAmountsCents={quickDepositCents}
+      />
+    </>
+  );
 }

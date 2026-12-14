@@ -35,3 +35,18 @@ export function checkAmount(
 
   return succeed(cents);
 }
+
+export function validateAmount(
+  input: string,
+  limits: AmountLimits,
+  availableCents = Number.MAX_SAFE_INTEGER,
+): Result<Cents> {
+  const parsed = parseAmount(input);
+  if (!parsed.ok) return parsed;
+
+  const amount = checkAmount(parsed.value, limits);
+  if (!amount.ok) return amount;
+  if (amount.value > availableCents) return fail(MONEY_ERROR.insufficientFunds);
+
+  return amount;
+}

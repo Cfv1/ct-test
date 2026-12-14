@@ -29,6 +29,24 @@ export const API_ERROR = {
   invalidCredentials: "invalid_credentials",
   paymentFailed: "payment_failed",
   duplicateKey: "duplicate_key",
+  network: "network",
 } as const;
 
 export const SESSION_COOKIE = "session";
+
+export const ROUTE = {
+  login: "/login",
+  game: "/game",
+  deposit: "/deposit",
+  withdraw: "/withdraw",
+  history: "/history",
+  rates: "/rates",
+} as const;
+
+export const API_ROUTE = {
+  login: "/api/login",
+  logout: "/api/logout",
+  deposit: "/api/deposit",
+  withdraw: "/api/withdraw",
+  bet: "/api/bet",
+} as const;

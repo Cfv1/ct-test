@@ -20,7 +20,7 @@
 # Decisions
 - Game: Coin Flip. RTP 99% (9900 bp), multiplier 1.98x (198).
 - payoutCents = Math.floor(stakeCents * 198 / 100)
-- API: Route Handlers. Client data: TanStack Query. Tests: Vitest.
+- API: Route Handlers. After a POST the client calls `router.refresh()`. Tests: Vitest.
 - Store: in memory plus a JSON file. Game config is not cached.
 - Do not upgrade Next.js or other dependencies without my approval.
 

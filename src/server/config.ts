@@ -8,6 +8,8 @@ export const walletLimits: AmountLimits = {
 
 export const sessionLifetimeSeconds = 24 * 60 * 60;
 
+export const quickDepositCents = [2_000, 5_000, 10_000, 20_000, 50_000, 100_000];
+
 export const failingDepositCents = 1_300;
 
 export const historyPageSize = 10;

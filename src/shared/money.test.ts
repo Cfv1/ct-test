@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkAmount, formatAmount, parseAmount } from "./money";
+import { checkAmount, formatAmount, parseAmount, validateAmount } from "./money";
 import { MONEY_ERROR } from "@/shared/constants";
 
 describe("parseAmount", () => {
@@ -45,5 +45,20 @@ describe("formatAmount", () => {
     [-1999, "-€19.99"],
   ])("formats %i", (cents, text) => {
     expect(formatAmount(cents)).toBe(text);
+  });
+});
+
+describe("validateAmount", () => {
+  const limits = { minCents: 500, maxCents: 100_000 };
+
+  it("accepts an amount equal to the available balance", () => {
+    expect(validateAmount("20", limits, 2000)).toEqual({ ok: true, value: 2000 });
+  });
+
+  it("rejects more than the available balance", () => {
+    expect(validateAmount("20.01", limits, 2000)).toEqual({
+      ok: false,
+      error: MONEY_ERROR.insufficientFunds,
+    });
   });
 });
