@@ -1,3 +1,7 @@
 export function Logo() {
-  return <span className="bg-red-600 px-2 font-heading font-extrabold text-xl">test</span>;
+  return (
+    <span className="flex h-8.75 w-19 shrink-0 items-center justify-center bg-logo font-heading text-2xl text-white">
+      test
+    </span>
+  );
 }

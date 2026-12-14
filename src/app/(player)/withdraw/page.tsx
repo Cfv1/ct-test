@@ -10,9 +10,9 @@ export default async function WithdrawPage() {
   const { limits } = await getCashierSettings();
 
   return (
-    <>
+    <div className="space-y-6 md:space-y-21.75">
       <Banner title="Withdraw" description="Withdraw securely with your bank" />
       <CashierForm type={TRANSACTION_TYPE.withdrawal} balanceCents={balanceCents} limits={limits} />
-    </>
+    </div>
   );
 }

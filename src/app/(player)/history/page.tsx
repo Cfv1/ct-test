@@ -14,7 +14,7 @@ export default async function HistoryPage({ searchParams }: PageProps<"/history"
 
   return (
     <>
-      <h1 className="font-heading font-extrabold text-3xl">Transaction history</h1>
+      <h1 className="font-heading text-3xl">Transaction history</h1>
       <HistoryList items={items} />
       <nav className="flex items-center justify-between text-sm">
         {page > 1 ? <Link href={`${ROUTE.history}?page=${page - 1}`}>← Newer</Link> : <span />}

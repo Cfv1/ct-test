@@ -10,7 +10,7 @@ export default async function DepositPage() {
   const { limits, quickDepositCents } = await getCashierSettings();
 
   return (
-    <>
+    <div className="space-y-6 md:space-y-21.75">
       <Banner title="Deposit" description="Deposit securely with your bank" />
       <CashierForm
         type={TRANSACTION_TYPE.deposit}
@@ -18,6 +18,6 @@ export default async function DepositPage() {
         limits={limits}
         quickAmountsCents={quickDepositCents}
       />
-    </>
+    </div>
   );
 }

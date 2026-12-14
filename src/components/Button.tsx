@@ -13,7 +13,7 @@ export function Button({ variant = "primary", className = "", ...props }: Button
   return (
     <button
       type="button"
-      className={`rounded-control border px-4 py-2 text-sm font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${VARIANT_CLASSES[variant]} ${className}`}
+      className={`min-h-9 rounded-control border px-4 py-2 text-sm font-bold cursor-pointer disabled:cursor-not-allowed disabled:opacity-40 ${VARIANT_CLASSES[variant]} ${className}`}
       {...props}
     />
   );

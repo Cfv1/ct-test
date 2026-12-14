@@ -7,7 +7,6 @@ import { formatAmount } from "@/shared/money";
 import type { AmountLimits, Cents } from "@/shared/types";
 import { BalanceBadge } from "./BalanceBadge";
 import { Button } from "./Button";
-import { Card } from "./Card";
 import { Notice } from "./Notice";
 import { QuickAmounts } from "./QuickAmounts";
 import { TextField } from "./TextField";
@@ -47,23 +46,25 @@ export function CashierForm({ type, balanceCents, limits, quickAmountsCents }: C
   });
 
   return (
-    <Card>
-      <div className="flex items-start justify-between gap-4 border-b border-line pb-4">
+    <section className="mx-auto w-full max-w-210 rounded-card border border-primary/20 bg-surface shadow-card">
+      <div className="flex items-center justify-between gap-4 rounded-card border-b border-line bg-background px-5 py-6 md:px-8">
         <div>
-          <h2 className="font-heading font-extrabold text-2xl">{title}</h2>
-          <p className="text-xs text-muted">Choose an amount and continue</p>
+          <h2 className="text-3xl font-black md:text-title md:leading-12">{title}</h2>
+          <p className="text-sm leading-6.5">Choose an amount and continue to secure {type}</p>
         </div>
         <BalanceBadge balanceCents={balanceCents} />
       </div>
 
-      <form onSubmit={submit} className="mt-4 space-y-4">
-        <TextField
-          label={`${title} amount`}
-          prefix="€"
-          inputMode="decimal"
-          value={input}
-          onChange={(event) => changeInput(event.target.value)}
-        />
+      <form onSubmit={submit} className="px-5 md:px-8">
+        <div className="py-4">
+          <TextField
+            label={`${title} amount`}
+            prefix="€"
+            inputMode="decimal"
+            value={input}
+            onChange={(event) => changeInput(event.target.value)}
+          />
+        </div>
         {quickAmountsCents && (
           <QuickAmounts
             amountsCents={quickAmountsCents}
@@ -72,22 +73,24 @@ export function CashierForm({ type, balanceCents, limits, quickAmountsCents }: C
           />
         )}
         {type === TRANSACTION_TYPE.deposit && <WelcomeOffer />}
-        {!amount.ok && <Notice tone="error" message={ERROR_MESSAGE[amount.error]} />}
-        {feedback && "error" in feedback && (
-          <Notice tone="error" message={ERROR_MESSAGE[feedback.error]} />
-        )}
-        {feedback && "amountCents" in feedback && (
-          <Notice tone="success" message={`${done} ${formatAmount(feedback.amountCents)}.`} />
-        )}
-        <Button type="submit" className="w-full" disabled={!amount.ok || isPending}>
-          {isPending
-            ? "Processing…"
-            : `Continue to ${verb}${amount.ok ? ` ${formatAmount(amount.value)}` : ""}`}
-        </Button>
-        <p className="text-center text-xs text-muted">
-          Available: {formatAmount(limits.minCents)} to {formatAmount(limits.maxCents)}
-        </p>
+        <div className="flex flex-col gap-3 pt-4 pb-8">
+          {!amount.ok && <Notice tone="error" message={ERROR_MESSAGE[amount.error]} />}
+          {feedback && "error" in feedback && (
+            <Notice tone="error" message={ERROR_MESSAGE[feedback.error]} />
+          )}
+          {feedback && "amountCents" in feedback && (
+            <Notice tone="success" message={`${done} ${formatAmount(feedback.amountCents)}.`} />
+          )}
+          <Button type="submit" className="w-full" disabled={!amount.ok || isPending}>
+            {isPending
+              ? "Processing…"
+              : `Continue to ${verb}${amount.ok ? ` ${formatAmount(amount.value)}` : ""}`}
+          </Button>
+          <p className="text-center text-sm font-semibold text-muted">
+            Available: {limits.minCents / 100}-{limits.maxCents / 100} EUR
+          </p>
+        </div>
       </form>
-    </Card>
+    </section>
   );
 }

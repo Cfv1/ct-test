@@ -38,7 +38,8 @@ TODO
 TODO
 
 ## Assumptions
-- Fonts: the app uses system fonts instead of the Figma typefaces (Arial Black for headings where available), so headings can look different between operating systems.
+- Pixel-perfect screen: Deposit, at the 1600px width of the Figma frame. Intentional differences: the header also shows the balance, the button shows the entered amount, and artwork and logos are placeholders.
+- Fonts: the Figma typefaces (Inter, Archivo Black, Montserrat, Poppins; SIL Open Font License) are stored in `src/app/fonts`, so the build does not depend on Google Fonts.
 - A session expires 24 hours after login.
 - Stake limits are 1.00 to 100.00 (not set by the task).
 - A failed deposit does not move the balance, so it is not listed in history.

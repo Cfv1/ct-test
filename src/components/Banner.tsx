@@ -5,16 +5,16 @@ type BannerProps = {
 
 export function Banner({ title, description }: BannerProps) {
   return (
-    <div className="flex overflow-hidden rounded-xl border border-line bg-surface">
-      <div className="flex-1 p-5 md:p-10">
-        <p className="text-xs font-bold uppercase tracking-widest text-primary">Secure cashier</p>
-        <h1 className="font-heading font-extrabold text-3xl uppercase md:text-4xl">
+    <div className="hero-glow flex overflow-hidden rounded-panel border border-primary/68 bg-background shadow-hero lg:h-82.5">
+      <div className="flex-1 border-r border-primary/68 p-5 md:p-10 lg:p-18.5">
+        <p className="pb-2 font-heading text-base tracking-eyebrow text-primary uppercase">Secure cashier</p>
+        <h1 className="font-heading text-3xl leading-none uppercase md:text-hero md:tracking-hero">
           {title}
           <span className="text-primary">.</span>
         </h1>
-        <p className="mt-2 text-sm text-muted">{description}</p>
+        <p className="pt-4 text-sm leading-6.5 md:text-base">{description}</p>
       </div>
-      <div className="w-1/4 bg-linear-to-br from-primary/60 to-surface md:w-2/5" />
+      <div className="w-1/4 shrink-0 bg-linear-to-br from-primary/60 to-background md:w-2/5 lg:w-136.25" />
     </div>
   );
 }

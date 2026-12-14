@@ -33,7 +33,7 @@ export function MainMenu({ initials }: { initials: string }) {
         aria-label="Menu"
         aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
-        className="flex size-9 cursor-pointer items-center justify-center rounded-full text-sm font-bold md:bg-foreground md:text-surface"
+        className="flex size-10 cursor-pointer items-center justify-center rounded-full text-compact font-bold md:bg-foreground md:text-background"
       >
         <span className="md:hidden">
           <Icon name="menu" />
@@ -41,7 +41,7 @@ export function MainMenu({ initials }: { initials: string }) {
         <span className="hidden md:inline">{initials}</span>
       </button>
       {isOpen && (
-        <nav className="absolute top-full right-0 left-0 z-10 flex flex-col gap-3 border border-line bg-surface p-4 md:left-auto md:w-56">
+        <nav className="absolute top-full right-0 left-0 z-10 flex flex-col gap-3 border border-line bg-surface p-4 md:right-8 md:left-auto md:w-56">
           {LINKS.map(({ href, label }) => (
             <Link
               key={href}

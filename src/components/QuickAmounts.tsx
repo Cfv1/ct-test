@@ -1,5 +1,4 @@
 import type { Cents } from "@/shared/types";
-import { Button } from "./Button";
 
 type QuickAmountsProps = {
   amountsCents: number[];
@@ -9,15 +8,18 @@ type QuickAmountsProps = {
 
 export function QuickAmounts({ amountsCents, selectedCents, onSelect }: QuickAmountsProps) {
   return (
-    <div className="grid grid-cols-3 gap-2 sm:grid-cols-6">
+    <div className="grid grid-cols-3 gap-1 py-4 sm:grid-cols-6">
       {amountsCents.map((cents) => (
-        <Button
+        <button
           key={cents}
-          variant={cents === selectedCents ? "primary" : "outline"}
+          type="button"
           onClick={() => onSelect(String(cents / 100))}
+          className={`h-11.5 cursor-pointer rounded-option border text-sm font-extrabold ${
+            cents === selectedCents ? "border-primary bg-primary" : "border-primary/80 text-foreground/80"
+          }`}
         >
           {cents / 100}€
-        </Button>
+        </button>
       ))}
     </div>
   );

@@ -1,15 +1,86 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: #1f102d;
-  --color-surface: #1b0c27;
-  --color-field: #32223f;
-  --color-line: #42205f;
+  --color-background: #1a0e24;
+  --color-surface: #1b0e26;
+  --color-raised: #241333;
+  --color-field: #f2ecf517;
+  --color-line: #8a2be273;
   --color-primary: #8a2be2;
-  --color-accent: #ff2d8a;
-  --color-foreground: #f4eefa;
-  --color-muted: #b9aec6;
+  --color-accent: #ff2d8e;
+  --color-foreground: #f2ecf5;
+  --color-muted: #f2ecf5b3;
+  --color-offer: #201430;
+  --color-offer-bar: #e01e5a;
+  --color-offer-text: #e3dbe7;
+  --color-level: #c9becf;
+  --color-faint: #9f91aa;
+  --color-logo: #da212a;
+  --color-licence: #00703c;
 
-  --radius-control: 6px;
-  --font-heading: "Arial Black", "Segoe UI Black", system-ui, sans-serif;
+  --text-nano: 0.48rem;
+  --text-badge: 0.62rem;
+  --text-micro: 0.68rem;
+  --text-fine: 0.7rem;
+  --text-label: 0.74rem;
+  --text-chip: 0.78rem;
+  --text-compact: 0.82rem;
+  --text-note: 0.84rem;
+  --text-xs--line-height: normal;
+  --text-sm--line-height: normal;
+  --text-base--line-height: normal;
+  --text-xl--line-height: normal;
+  --text-heading: 2.15rem;
+  --text-title: 2.5rem;
+  --text-hero: 3.75rem;
+
+  --tracking-badge: -0.48px;
+  --tracking-heading: -1.2px;
+  --tracking-hero: -2.4px;
+  --tracking-column: 1.42px;
+  --tracking-eyebrow: 2.24px;
+
+  --radius-control: 4px;
+  --radius-option: 8px;
+  --radius-panel: 12px;
+  --radius-card: 15px;
+
+  --shadow-card: 8px 12px 0 0 #8a2be214;
+  --shadow-badge: 7px 7px 0 0 #8a2be221;
+  --shadow-hero: 14px 14px 0 0 #8a2be224;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-heading: var(--font-archivo-black), sans-serif;
+  --font-label: var(--font-montserrat), sans-serif;
+  --font-level: var(--font-poppins), sans-serif;
+}
+
+@utility page-container {
+  margin-inline: auto;
+  max-width: 84rem;
+  padding-inline: calc(var(--spacing) * 4);
+
+  @variant md {
+    padding-inline: calc(var(--spacing) * 8);
+  }
+}
+
+@utility page-glow {
+  background:
+    radial-gradient(circle 385px at 92% 0, #ff2d8e1c, transparent),
+    linear-gradient(var(--color-raised), var(--color-background) 100%);
+}
+
+@utility hero-glow {
+  background-image: radial-gradient(circle 180px at 58% 88%, #8a2be233, transparent);
+}
+
+@utility providers-glow {
+  background: linear-gradient(155deg, #8a2be214 8%, transparent 43%), #1c0e27;
+}
+
+@utility footer-columns {
+  grid-template-columns: 1.6fr 1fr 1fr 1fr;
 }

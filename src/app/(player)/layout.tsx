@@ -11,7 +11,9 @@ export default async function PlayerLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <Header balanceCents={balanceCents} email={player.email} />
-      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6">{children}</main>
+      <div className="page-glow">
+        <main className="page-container space-y-6 py-6.5 md:pb-36">{children}</main>
+      </div>
       <Providers />
       <Footer />
     </>
