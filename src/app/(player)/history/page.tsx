@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { HistoryList } from "@/components/HistoryList";
+import { HistoryList } from "@/components/history/HistoryList";
 import { getHistoryPage } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
 import { ROUTE } from "@/shared/constants";

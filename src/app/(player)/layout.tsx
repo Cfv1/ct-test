@@ -1,6 +1,6 @@
-import { Footer } from "@/components/Footer";
-import { Header } from "@/components/Header";
-import { Providers } from "@/components/Providers";
+import { Footer } from "@/components/layout/Footer";
+import { Header } from "@/components/layout/Header";
+import { Providers } from "@/components/layout/Providers";
 import { getPlayerBalance } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
 

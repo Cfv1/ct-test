@@ -1,5 +1,5 @@
 import { Decorative } from "./Decorative";
-import { Icon } from "./Icon";
+import { Icon } from "../ui/Icon";
 
 const COLUMNS = [
   { title: "Casino", items: ["Rewards", "Games", "Banking", "Profile"] },

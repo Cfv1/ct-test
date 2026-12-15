@@ -8,7 +8,7 @@ const ICON_PATHS = {
   menu: "M4 6h16M4 12h16M4 18h16",
 };
 
-export type IconName = keyof typeof ICON_PATHS;
+type IconName = keyof typeof ICON_PATHS;
 
 export function Icon({ name, className = "size-5" }: { name: IconName; className?: string }) {
   return (

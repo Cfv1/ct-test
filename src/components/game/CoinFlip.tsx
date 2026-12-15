@@ -6,13 +6,13 @@ import { NOTICE_TONE } from "@/shared/constants";
 import { formatAmount } from "@/shared/money";
 import { formatMultiplier, formatPercent } from "@/shared/payout";
 import type { BetReceipt, Cents, GameOffer } from "@/shared/types";
-import { BalanceBadge } from "./BalanceBadge";
-import { Button } from "./Button";
+import { BalanceBadge } from "../ui/BalanceBadge";
+import { Button } from "../ui/Button";
 import { Coin } from "./Coin";
 import { GameStat } from "./GameStat";
-import { Notice } from "./Notice";
-import { Panel } from "./Panel";
-import { TextField } from "./TextField";
+import { Notice } from "../ui/Notice";
+import { Panel } from "../ui/Panel";
+import { TextField } from "../ui/TextField";
 
 type CoinFlipProps = {
   offer: GameOffer;

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { Card } from "@/components/Card";
-import { LoginForm } from "@/components/LoginForm";
-import { Logo } from "@/components/Logo";
+import { Card } from "@/components/ui/Card";
+import { LoginForm } from "@/components/auth/LoginForm";
+import { Logo } from "@/components/layout/Logo";
 import { getSessionPlayer } from "@/server/session";
 import { ROUTE } from "@/shared/constants";
 

@@ -1,5 +1,5 @@
-import { CoinFlip } from "@/components/CoinFlip";
-import { RecentBets } from "@/components/RecentBets";
+import { CoinFlip } from "@/components/game/CoinFlip";
+import { RecentBets } from "@/components/game/RecentBets";
 import { getGameOffer, getPlayerBalance, getRecentBets } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
 

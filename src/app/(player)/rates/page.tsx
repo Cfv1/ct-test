@@ -1,5 +1,5 @@
-import { GameStat } from "@/components/GameStat";
-import { Panel } from "@/components/Panel";
+import { GameStat } from "@/components/game/GameStat";
+import { Panel } from "@/components/ui/Panel";
 import { getGameConfig, getGameOffer } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
 import { formatAmount } from "@/shared/money";

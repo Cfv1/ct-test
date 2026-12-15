@@ -26,7 +26,7 @@ export type GameConfig = {
 
 export type TransactionType = ValueOf<typeof TRANSACTION_TYPE>;
 
-export type TransactionStatus = ValueOf<typeof TRANSACTION_STATUS>;
+type TransactionStatus = ValueOf<typeof TRANSACTION_STATUS>;
 
 export type LedgerEntry = {
   type: TransactionType;
@@ -50,7 +50,7 @@ export type Bet = {
   payoutCents: Cents;
 };
 
-export type MoneyError = ValueOf<typeof MONEY_ERROR>;
+type MoneyError = ValueOf<typeof MONEY_ERROR>;
 
 export type ErrorCode = MoneyError | ValueOf<typeof API_ERROR>;
 

@@ -10,7 +10,7 @@
   - A repeated or meaningful value (colour, radius, shadow, font) becomes a token in `@theme`.
   - A one-off layout gets a named `@utility` in `globals.css`.
   - Otherwise use the standard Tailwind scale (`h-10`, `py-6.25`).
-- Repeated styles go into components in `src/components/`.
+- Repeated styles go into components in `src/components/`, grouped by area: `ui` (shared basics), `layout`, `cashier`, `game`, `history`, `auth`.
 - Money is stored and calculated in integer cents only.
 - Balance and game outcome are decided on the server only.
 - Client components never import from `src/server/`.

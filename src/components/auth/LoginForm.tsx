@@ -6,9 +6,9 @@ import { ERROR_MESSAGE } from "@/client/messages";
 import { postJson } from "@/client/postJson";
 import { API_ROUTE, NOTICE_TONE, ROUTE } from "@/shared/constants";
 import type { ErrorCode } from "@/shared/types";
-import { Button } from "./Button";
-import { Notice } from "./Notice";
-import { TextField } from "./TextField";
+import { Button } from "../ui/Button";
+import { Notice } from "../ui/Notice";
+import { TextField } from "../ui/TextField";
 
 export function LoginForm() {
   const router = useRouter();

@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@/components/Button";
+import { Button } from "@/components/ui/Button";
 
 export default function PlayerError({ reset }: { reset: () => void }) {
   return (

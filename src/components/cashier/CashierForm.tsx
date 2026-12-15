@@ -5,12 +5,12 @@ import { useCashierForm } from "@/client/useCashierForm";
 import { API_ROUTE, NOTICE_TONE, TRANSACTION_TYPE } from "@/shared/constants";
 import { formatAmount } from "@/shared/money";
 import type { AmountLimits, Cents } from "@/shared/types";
-import { BalanceBadge } from "./BalanceBadge";
-import { Button } from "./Button";
-import { Notice } from "./Notice";
-import { Panel } from "./Panel";
+import { BalanceBadge } from "../ui/BalanceBadge";
+import { Button } from "../ui/Button";
+import { Notice } from "../ui/Notice";
+import { Panel } from "../ui/Panel";
 import { QuickAmounts } from "./QuickAmounts";
-import { TextField } from "./TextField";
+import { TextField } from "../ui/TextField";
 import { WelcomeOffer } from "./WelcomeOffer";
 
 const FORM_BY_TYPE = {

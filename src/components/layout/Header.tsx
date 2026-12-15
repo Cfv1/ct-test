@@ -3,7 +3,7 @@ import { ROUTE } from "@/shared/constants";
 import { formatAmount } from "@/shared/money";
 import type { Cents } from "@/shared/types";
 import { Decorative } from "./Decorative";
-import { Icon } from "./Icon";
+import { Icon } from "../ui/Icon";
 import { LevelBar } from "./LevelBar";
 import { Logo } from "./Logo";
 import { MainMenu } from "./MainMenu";

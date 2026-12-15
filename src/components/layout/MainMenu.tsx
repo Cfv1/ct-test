@@ -5,8 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { postJson } from "@/client/postJson";
 import { API_ROUTE, ROUTE } from "@/shared/constants";
-import { Button } from "./Button";
-import { Icon } from "./Icon";
+import { Button } from "../ui/Button";
+import { Icon } from "../ui/Icon";
 
 const LINKS = [
   { href: ROUTE.game, label: "Game" },

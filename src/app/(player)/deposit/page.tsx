@@ -1,5 +1,5 @@
-import { Banner } from "@/components/Banner";
-import { CashierForm } from "@/components/CashierForm";
+import { Banner } from "@/components/layout/Banner";
+import { CashierForm } from "@/components/cashier/CashierForm";
 import { getCashierSettings, getPlayerBalance } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
 import { TRANSACTION_TYPE } from "@/shared/constants";
