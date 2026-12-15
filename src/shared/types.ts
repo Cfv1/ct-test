@@ -57,3 +57,16 @@ export type ErrorCode = MoneyError | ValueOf<typeof API_ERROR>;
 export type Result<T> =
   | { ok: true; value: T }
   | { ok: false; error: ErrorCode };
+
+export type BetReceipt = {
+  balanceCents: Cents;
+  bet: Bet;
+};
+
+export type GameOffer = {
+  configVersion: number;
+  sides: readonly CoinSide[];
+  stakeLimits: AmountLimits;
+  winChanceBasisPoints: number;
+  multiplierHundredths: number;
+};

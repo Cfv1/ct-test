@@ -16,6 +16,8 @@ export const historyPageSize = 10;
 
 export const responseDelayMs = 400;
 
+export const recentBetsCount = 5;
+
 export const gameConfig: GameConfig = {
   version: 1,
   rtpBasisPoints: 9_900,

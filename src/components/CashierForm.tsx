@@ -2,12 +2,13 @@
 
 import { ERROR_MESSAGE } from "@/client/messages";
 import { useCashierForm } from "@/client/useCashierForm";
-import { API_ROUTE, TRANSACTION_TYPE } from "@/shared/constants";
+import { API_ROUTE, NOTICE_TONE, TRANSACTION_TYPE } from "@/shared/constants";
 import { formatAmount } from "@/shared/money";
 import type { AmountLimits, Cents } from "@/shared/types";
 import { BalanceBadge } from "./BalanceBadge";
 import { Button } from "./Button";
 import { Notice } from "./Notice";
+import { Panel } from "./Panel";
 import { QuickAmounts } from "./QuickAmounts";
 import { TextField } from "./TextField";
 import { WelcomeOffer } from "./WelcomeOffer";
@@ -46,15 +47,11 @@ export function CashierForm({ type, balanceCents, limits, quickAmountsCents }: C
   });
 
   return (
-    <section className="mx-auto w-full max-w-210 rounded-card border border-primary/20 bg-surface shadow-card">
-      <div className="flex items-center justify-between gap-4 rounded-card border-b border-line bg-background px-5 py-6 md:px-8">
-        <div>
-          <h2 className="text-3xl font-black md:text-title md:leading-12">{title}</h2>
-          <p className="text-sm leading-6.5">Choose an amount and continue to secure {type}</p>
-        </div>
-        <BalanceBadge balanceCents={balanceCents} />
-      </div>
-
+    <Panel
+      title={title}
+      subtitle={`Choose an amount and continue to secure ${type}`}
+      aside={<BalanceBadge balanceCents={balanceCents} />}
+    >
       <form onSubmit={submit} className="px-5 md:px-8">
         <div className="py-4">
           <TextField
@@ -74,13 +71,11 @@ export function CashierForm({ type, balanceCents, limits, quickAmountsCents }: C
         )}
         {type === TRANSACTION_TYPE.deposit && <WelcomeOffer />}
         <div className="flex flex-col gap-3 pt-4 pb-8">
-          {!amount.ok && <Notice tone="error" message={ERROR_MESSAGE[amount.error]} />}
-          {feedback && "error" in feedback && (
-            <Notice tone="error" message={ERROR_MESSAGE[feedback.error]} />
+          {!amount.ok && <Notice tone={NOTICE_TONE.error} message={ERROR_MESSAGE[amount.error]} />}
+          {feedback && !feedback.ok && (
+            <Notice tone={NOTICE_TONE.error} message={ERROR_MESSAGE[feedback.error]} />
           )}
-          {feedback && "amountCents" in feedback && (
-            <Notice tone="success" message={`${done} ${formatAmount(feedback.amountCents)}.`} />
-          )}
+          {feedback?.ok && <Notice tone={NOTICE_TONE.success} message={`${done} ${formatAmount(feedback.value)}.`} />}
           <Button type="submit" className="w-full" disabled={!amount.ok || isPending}>
             {isPending
               ? "Processing…"
@@ -91,6 +86,6 @@ export function CashierForm({ type, balanceCents, limits, quickAmountsCents }: C
           </p>
         </div>
       </form>
-    </section>
+    </Panel>
   );
 }

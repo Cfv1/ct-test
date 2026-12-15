@@ -17,7 +17,11 @@ export function useMoneyAction() {
   const isLocked = useRef(false);
   const unconfirmed = useRef<UnconfirmedRequest | null>(null);
 
-  async function send<T>(url: string, payload: object) {
+  function refresh() {
+    startRefresh(() => router.refresh());
+  }
+
+  async function send<T>(url: string, payload: object, { holdRefresh = false } = {}) {
     if (isLocked.current) return null;
     isLocked.current = true;
     setIsSending(true);
@@ -38,13 +42,13 @@ export function useMoneyAction() {
 
     if (!result.ok && result.error === API_ERROR.unauthorized) {
       router.replace(ROUTE.login);
-    } else {
-      startRefresh(() => router.refresh());
+    } else if (!(result.ok && holdRefresh)) {
+      refresh();
     }
     return result;
   }
 
-  return { send, isPending: isSending || isRefreshing };
+  return { send, refresh, isPending: isSending || isRefreshing };
 }
 
 function createKey() {

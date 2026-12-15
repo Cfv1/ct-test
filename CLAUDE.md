@@ -6,7 +6,10 @@
 - No repeated string literals: use `as const` objects from `src/shared/constants.ts`, in application code and tests.
 - No code comments. Exception: something truly critical that code cannot express. Prefer clear names and small functions instead.
 - Next.js 16 App Router, TypeScript strict, Tailwind CSS v4.
-- Design tokens live in `@theme` in `src/app/globals.css`. No arbitrary values like `bg-[#8a2be2]`.
+- Design tokens live in `@theme` in `src/app/globals.css`. No arbitrary values like `bg-[#8a2be2]` or `grid-cols-[1.6fr_1fr]`.
+  - A repeated or meaningful value (colour, radius, shadow, font) becomes a token in `@theme`.
+  - A one-off layout gets a named `@utility` in `globals.css`.
+  - Otherwise use the standard Tailwind scale (`h-10`, `py-6.25`).
 - Repeated styles go into components in `src/components/`.
 - Money is stored and calculated in integer cents only.
 - Balance and game outcome are decided on the server only.

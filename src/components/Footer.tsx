@@ -15,7 +15,7 @@ export function Footer() {
   return (
     <footer className="bg-raised">
       <div className="page-container pt-14 pb-6">
-        <div className="lg:footer-columns grid grid-cols-2 gap-6 lg:min-h-51.75 lg:gap-12">
+        <div className="footer-columns grid gap-6 lg:min-h-51.75 lg:gap-12">
           <div className="col-span-2 pt-4.5 lg:col-span-1">
             <p className="max-w-90 text-note leading-5.75 text-white/56">
               Every possibility starts with a first move. Play clearly and responsibly.

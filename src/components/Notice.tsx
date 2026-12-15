@@ -1,6 +1,8 @@
+import { NOTICE_TONE } from "@/shared/constants";
+
 const TONE_CLASSES = {
-  error: "border-accent",
-  success: "border-primary",
+  [NOTICE_TONE.error]: "border-accent",
+  [NOTICE_TONE.success]: "border-primary",
 };
 
 type NoticeProps = {

@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState, type FormEvent } from "react";
 import { ERROR_MESSAGE } from "@/client/messages";
 import { postJson } from "@/client/postJson";
-import { API_ROUTE, ROUTE } from "@/shared/constants";
+import { API_ROUTE, NOTICE_TONE, ROUTE } from "@/shared/constants";
 import type { ErrorCode } from "@/shared/types";
 import { Button } from "./Button";
 import { Notice } from "./Notice";
@@ -34,7 +34,7 @@ export function LoginForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <TextField label="Email" name="email" type="email" autoComplete="username" required />
       <TextField label="Password" name="password" type="password" autoComplete="current-password" required />
-      {error && <Notice tone="error" message={ERROR_MESSAGE[error]} />}
+      {error && <Notice tone={NOTICE_TONE.error} message={ERROR_MESSAGE[error]} />}
       <Button type="submit" className="w-full" disabled={isPending}>
         {isPending ? "Logging in…" : "Log in"}
       </Button>

@@ -1,5 +1,5 @@
-import { API_ERROR, MONEY_ERROR, TRANSACTION_TYPE } from "@/shared/constants";
-import type { ErrorCode, TransactionType } from "@/shared/types";
+import { API_ERROR, COIN_SIDE, MONEY_ERROR, TRANSACTION_TYPE } from "@/shared/constants";
+import type { CoinSide, ErrorCode, TransactionType } from "@/shared/types";
 
 export const ERROR_MESSAGE: Record<ErrorCode, string> = {
   [MONEY_ERROR.invalidAmount]: "Enter an amount with up to 2 decimal places.",
@@ -21,4 +21,14 @@ export const TRANSACTION_LABEL: Record<TransactionType, string> = {
   [TRANSACTION_TYPE.withdrawal]: "Withdrawal",
   [TRANSACTION_TYPE.bet]: "Bet",
   [TRANSACTION_TYPE.win]: "Win",
+};
+
+export const SIDE_LETTER: Record<CoinSide, string> = {
+  [COIN_SIDE.heads]: "H",
+  [COIN_SIDE.tails]: "T",
+};
+
+export const SIDE_LABEL: Record<CoinSide, string> = {
+  [COIN_SIDE.heads]: "Heads",
+  [COIN_SIDE.tails]: "Tails",
 };

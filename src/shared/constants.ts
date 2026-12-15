@@ -14,6 +14,11 @@ export const TRANSACTION_STATUS = {
   completed: "completed",
 } as const;
 
+export const NOTICE_TONE = {
+  error: "error",
+  success: "success",
+} as const;
+
 export const MONEY_ERROR = {
   invalidAmount: "invalid_amount",
   belowMinimum: "below_minimum",

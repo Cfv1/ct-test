@@ -17,6 +17,9 @@
   --color-faint: #9f91aa;
   --color-logo: #da212a;
   --color-licence: #00703c;
+  --color-gold: #f5c542;
+  --color-gold-light: #ffe58a;
+  --color-gold-dark: #a8740a;
 
   --text-nano: 0.48rem;
   --text-badge: 0.62rem;
@@ -48,6 +51,19 @@
   --shadow-card: 8px 12px 0 0 #8a2be214;
   --shadow-badge: 7px 7px 0 0 #8a2be221;
   --shadow-hero: 14px 14px 0 0 #8a2be224;
+  --shadow-coin: 0 14px 28px #00000080;
+
+  --animate-coin-wait: coin-wait 0.7s ease-in-out infinite;
+
+  @keyframes coin-wait {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
 }
 
 @theme inline {
@@ -81,6 +97,14 @@
   background: linear-gradient(155deg, #8a2be214 8%, transparent 43%), #1c0e27;
 }
 
+@utility coin-face {
+  background: radial-gradient(circle at 30% 30%, var(--color-gold-light), var(--color-gold) 55%, var(--color-gold-dark));
+}
+
 @utility footer-columns {
-  grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
+
+  @variant lg {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+  }
 }

@@ -1,7 +1,20 @@
+import { CoinFlip } from "@/components/CoinFlip";
+import { RecentBets } from "@/components/RecentBets";
+import { getGameOffer, getPlayerBalance, getRecentBets } from "@/server/queries";
 import { requirePlayer } from "@/server/session";
 
 export default async function GamePage() {
-  await requirePlayer();
+  const player = await requirePlayer();
+  const [offer, balanceCents, recentBets] = await Promise.all([
+    getGameOffer(),
+    getPlayerBalance(player.id),
+    getRecentBets(player.id),
+  ]);
 
-  return <h1>Coin Flip</h1>;
+  return (
+    <div className="space-y-6">
+      <CoinFlip offer={offer} balanceCents={balanceCents} />
+      <RecentBets bets={recentBets} />
+    </div>
+  );
 }

@@ -2,7 +2,8 @@
 
 import { useState, type FormEvent } from "react";
 import { validateAmount } from "@/shared/money";
-import type { AmountLimits, Cents, ErrorCode } from "@/shared/types";
+import { succeed } from "@/shared/result";
+import type { AmountLimits, Cents, Result } from "@/shared/types";
 import { useMoneyAction } from "./useMoneyAction";
 
 type CashierFormOptions = {
@@ -12,7 +13,7 @@ type CashierFormOptions = {
   availableCents?: Cents;
 };
 
-type Feedback = { error: ErrorCode } | { amountCents: Cents };
+type Feedback = Result<Cents>;
 
 export function useCashierForm({ url, initialAmount, limits, availableCents }: CashierFormOptions) {
   const [input, setInput] = useState(initialAmount);
@@ -32,7 +33,7 @@ export function useCashierForm({ url, initialAmount, limits, availableCents }: C
 
     const result = await send(url, { amountCents: amount.value });
     if (!result) return;
-    setFeedback(result.ok ? { amountCents: amount.value } : { error: result.error });
+    setFeedback(result.ok ? succeed(amount.value) : result);
   }
 
   return { input, amount, feedback, isPending, changeInput, submit };
